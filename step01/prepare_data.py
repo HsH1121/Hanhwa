@@ -69,3 +69,13 @@ print(type(data))
 print(data)
 
 
+# 3-3. 파일로 저장하고 불러오기 — dump load
+with open("data/conversation.json", "w", encoding="utf-8") as f:
+    json.dump(conversation, f, ensure_ascii=False, indent=2)
+
+with open("data/conversation.json", "r", encoding="utf-8") as f:
+    loaded = json.load(f)
+
+print(type(loaded), len(loaded))
+print(loaded[-1]["content"])
+print(loaded == conversation)
