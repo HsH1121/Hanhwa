@@ -131,19 +131,19 @@ print(start_message("user", "새 대화"))
 
 # 9. 실습
 def is_valid_message(message):
-    return (message['role'] == 'system'
-            or message['role'] == 'user'
-            or message['role'] == 'assistant'
-            and message['contant'].strip() != '')
+    return ((message['role'] == 'system'
+             or message['role'] == 'user'
+             or message['role'] == 'assistant')
+            and message['content'].strip() != '')
 
-def trim_histroy(conversation, max_message = 2):
+def trim_history(conversation, max_messages = 2):
     recent_messages = []
     added_messages_count = 0
 
     for m in conversation:
         if m['role'] == 'system':
             recent_messages.append(m)
-        elif added_messages_count < max_message:
+        elif added_messages_count < max_messages:
             recent_messages.append(m)
             added_messages_count += 1
         else :
@@ -154,3 +154,12 @@ def trim_histroy(conversation, max_message = 2):
                     break
 
     return recent_messages
+
+# 도전
+def estimate_tokens(text):
+    return len(text) // 2 + 1
+
+def total_tokens(conversation):
+    return sum(estimate_tokens(m["content"]) for m in conversation)
+
+print(total_tokens(conversation))

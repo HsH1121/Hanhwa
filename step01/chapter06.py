@@ -73,29 +73,7 @@ for i in range(3):
 
 
 # 3. 반복문 — while과 터미널 챗봇
-print("앵무새 챗봇입니다. '종료'를 입력하면 끝납니다.")
-conversation = []
-
-while True:
-    user_input = input("👤 ").strip()
-
-    if user_input == '기록':
-        for m in conversation:
-            print('role: ', m['role'], ', content: ', m['content'])
-        continue
-    elif not user_input:
-        continue
-    elif user_input == "종료":
-        print("대화를 종료합니다.")
-        break
-
-
-    conversation.append({"role": "user", "content": user_input})
-    reply = f"'{user_input}'라고 하셨네요."
-    conversation.append({"role": "assistant", "content": reply})
-    print(f"🤖 {reply}")
-
-print(f"총 메시지 수: {len(conversation)}")
+# 앵무새 챗봇은 step01/parrot.py로 따로 저장한다 (9·10·12장에서 계속 키운다).
 
 
 # 4. 컴프리헨션 — 반복문 한 줄로 작성하기

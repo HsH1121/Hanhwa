@@ -79,3 +79,29 @@ with open("data/conversation.json", "r", encoding="utf-8") as f:
 print(type(loaded), len(loaded))
 print(loaded[-1]["content"])
 print(loaded == conversation)
+
+
+# 6. 실습
+# 기본
+def search_regulations(keyword, path="data/regulations.txt"):
+    with open(path, "r", encoding="utf-8") as f:
+        return [line.strip() for line in f if keyword in line]
+
+for line in search_regulations("보안"):
+    print(line)
+
+
+# 확장
+sections = {}
+current = None
+with open("data/regulations.txt", "r", encoding="utf-8") as f:
+    for line in f:
+        line = line.strip()
+        if line.startswith("제") and "조 (" in line:
+            current = line
+            sections[current] = []
+        elif line and current:
+            sections[current].append(line)
+
+for title, body in sections.items():
+    print(title, len(body))

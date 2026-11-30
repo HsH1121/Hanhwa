@@ -82,8 +82,24 @@ print(system_prompt)
 
 
 # 5. 실습
+# 기본
 text = "제 비밀번호는 abc123입니다"
 password_start = text.find('는 ') + 2
 password_end = text.find('입니다')
 password = text[password_start:password_end].strip()
 print(text[:password_start] + '*' * len(password) + text[password_end:])
+
+# 확장
+header = "제3조 (출장)"
+parts = header.split(" ", 1)
+number = parts[0]
+name = parts[1]
+print(number, "/", name.strip("()"))
+
+# 도전
+role = "assistant"
+content = "입사 1년 이상이면 연 15일이다."
+print(f"[{role:>9}] {content}")
+role = "user"
+content = "연차는 며칠이야?"
+print(f"[{role:>9}] {content}")

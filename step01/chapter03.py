@@ -92,5 +92,5 @@ input_tokens = 800
 output_tokens = 300
 input_expenses = 0.15/1000
 output_expenses = 0.6/1000
-total_expenses = input_tokens * input_expenses + output_tokens * output_expenses
+total_expenses = conversation_count * (input_tokens * input_expenses + output_tokens * output_expenses)
 print(round(total_expenses, 2))

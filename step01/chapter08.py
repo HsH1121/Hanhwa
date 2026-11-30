@@ -58,6 +58,29 @@ print(os.getenv("NOT_EXIST"))
 
 
 # 6. 실습
+# 기본 — app/chat_utils.py에 추가한 7장 실습 함수를 가져다 쓴다
+from app.chat_utils import is_valid_message, trim_history
+
+print(is_valid_message({"role": "user", "content": "연차?"}))
+print(is_valid_message({"role": "admin", "content": "연차?"}))
+print(is_valid_message({"role": "user", "content": "   "}))
+
+history = []
+add_message(history, "system", "너는 사내 규정 도우미다.")
+add_message(history, "user", "연차는 며칠이야?")
+add_message(history, "assistant", "입사 1년 이상이면 연 15일이다.")
+add_message(history, "user", "출장비 한도는?")
+for m in trim_history(history):
+    print(m["role"], m["content"])
+
+
+# 확장 — make_message()가 time을 함께 넣는지 확인
+from app.chat_utils import make_message
+
+print(make_message("user", "연차는 며칠이야?"))
+
+
+# 도전
 from app.config import MODEL_NAME, MAX_TOKENS
 
 print(MODEL_NAME)
