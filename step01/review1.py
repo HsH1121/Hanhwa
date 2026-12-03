@@ -108,7 +108,8 @@ def add_expense(expense: dict, items: list=None) -> list:
 
 trip1 = add_expense({"date": "11-20", "category": "식비", "amount": 35000})
 trip2 = add_expense({"date": "11-25", "category": "식비", "amount": 12000})   # 새 출장
-check("🐞 1-B 두 번째 출장 건수", len(trip2), 1)
+trip2_2 = add_expense({"date": "11-25", "category": "식비", "amount": 15000}, trip2)
+check("🐞 1-B 두 번째 출장 건수", len(trip2_2), 2)
 
 
 # ===== 🐞 1-C =====

@@ -1,3 +1,13 @@
+# 11. 의도를 드러내기 — 타입 힌트
+# 1. 타입 힌트가 필요한 이유
+# 예시
+def last_messages(conversation, n=2):
+    return conversation[-n:]
+
+def last_messages(conversation: list[dict[str, str]], n: int = 2) -> list[dict[str, str]]:
+    return conversation[-n:]
+
+
 def add(x: int, y: int) -> int:
     return x + y
 
@@ -16,7 +26,7 @@ Conversation = list[Message]
 def make_message(role: Role, content: str) -> Message:
     return {"role": role, "content": content}
 
-def last_messages(conversation: Conversation, n: int = 2) -> Conversation:
+def last_messages_with_type_hint(conversation: Conversation, n: int = 2) -> Conversation:
     return conversation[-n:]
 
 def count_by_role(conversation: Conversation) -> dict[str, int]:
@@ -45,7 +55,7 @@ conversation: Conversation = [
     make_message("user", "연차는 며칠이야?"),
     make_message("assistant", "입사 1년 이상이면 연 15일이다."),
 ]
-print(last_messages(conversation, 1))
+print(last_messages_with_type_hint(conversation, 1))
 print(count_by_role(conversation))
 print(find_message(conversation, "연차"))
 print(find_all_messages(conversation, "연차"))

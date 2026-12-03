@@ -69,5 +69,3 @@ def update_memo(memo_id: int, data: MemoCreate, store: MemoStore = Depends(get_s
 def delete_memo(memo_id: int, store: MemoStore = Depends(get_store)):
     get_memo(memo_id, store)
     del store.memos[memo_id]
-
-
