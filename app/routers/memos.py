@@ -29,6 +29,7 @@ class MemoStore:
         self.next_id += 1
         return memo
 
+
 store = MemoStore()
 
 def get_store() -> MemoStore:

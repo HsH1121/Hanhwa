@@ -17,3 +17,6 @@ wheels/
 
 # Conversation history (8장 5-5: 공유하지 않는다)
 data/conversations/
+
+data/vectordb/
+data/practice_*/
